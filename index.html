@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>動詞のた形 練習</title>
+  <style>
+    :root {
+      --primary-color: #2563EB;
+      --primary-dark: #1D4ED8;
+      --primary-gradient: linear-gradient(135deg, #3B82F6 0%, #1D4ED8 100%);
+      --bg-color: #F8FAFC;
+      --card-bg: #FFFFFF;
+      --text-color: #0F172A;
+      --correct-color: #059669;
+      --incorrect-color: #DC2626;
+      --warning-bg: #FEE2E2;
+      --warning-text: #991B1B;
+      --notice-bg: #FEF3C7;
+      --notice-text: #92400E;
+    }
+
+    body {
+      font-family: "MPLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Meiryo", sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      margin: 0;
+      padding: 24px 12px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      box-sizing: border-box;
+    }
+
+    [lang="zh-TW"], :lang(zh-TW) {
+      font-family: "PingFang TC", "TC-Sans-Serif", "Microsoft JhengHei", "ヒラギノ角ゴ Pro W3", sans-serif;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 28px 24px;
+      box-shadow: 0 20px 40px -15px rgba(37, 99, 235, 0.12), 0 0 15px rgba(0, 0, 0, 0.03);
+      border: 1px solid #E2E8F0;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+
+    .header-area {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      color: var(--primary-color);
+      margin: 0 0 6px 0;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      font-size: 0.85rem;
+      color: #64748B;
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    .header-bgm-control {
+      display: inline-flex;
+      align-items: center;
+      background: #F1F5F9;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 4px 12px;
+      box-sizing: border-box;
+    }
+    .header-bgm-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #334155;
+      margin-right: 8px;
+    }
+    .bgm-toggle-group {
+      display: flex;
+      background: #E2E8F0;
+      border-radius: 8px;
+      padding: 2px;
+    }
+    .bgm-btn {
+      border: none;
+      background: transparent;
+      padding: 4px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #64748B;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .bgm-btn.active {
+      background: var(--primary-color);
+      color: #FFFFFF;
+      box-shadow: 0 1px 3px rgba(37, 99, 235, 0.3);
+    }
+
+    .start-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 10px 0;
+    }
+    .start-badge {
+      display: inline-block;
+      background: #EFF6FF;
+      color: var(--primary-color);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+      border: 1px solid #DBEAFE;
+    }
+    .start-icon-wrapper {
+      width: 90px;
+      height: 90px;
+      background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .start-icon { font-size: 2.8rem; }
+    .start-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #1E293B;
+      margin-bottom: 12px;
+    }
+    .start-desc-card {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 20px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .start-desc-ja {
+      font-size: 0.95rem;
+      color: #334155;
+      line-height: 1.6;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .start-desc-zh {
+      font-size: 0.85rem;
+      color: #64748B;
+    }
+
+    .start-btn, .retry-btn, .next-btn, .review-open-btn {
+      width: 100%;
+      background: var(--primary-gradient);
+      color: white;
+      border: none;
+      border-radius: 14px;
+      padding: 18px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px -4px rgba(37, 99, 235, 0.35);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      box-sizing: border-box;
+    }
+    .review-open-btn {
+      background: #0284C7;
+      margin-bottom: 12px;
+    }
+
+    .quiz-container, .result-container {
+      display: none;
+    }
+
+    .progress-wrapper { margin-bottom: 16px; }
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #64748B;
+      margin-bottom: 6px;
+    }
+    .progress-text { color: var(--primary-color); }
+    .progress-bar-container {
+      width: 100%;
+      height: 8px;
+      background-color: #E2E8F0;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary-gradient);
+      transition: width 0.3s ease;
+    }
+
+    .card {
+      background: #F8FAFC;
+      border: 2px solid #CBD5E1;
+      border-radius: 16px;
+      padding: 28px 20px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .question-word {
+      font-size: 2.2rem;
+      font-weight: bold;
+      color: #0F172A;
+    }
+    ruby rt {
+      font-size: 0.55em;
+      color: #475569;
+    }
+    .instruction {
+      font-size: 0.9rem;
+      text-align: center;
+      color: #334155;
+      margin-bottom: 14px;
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .option-btn {
+      background: #FFFFFF;
+      border: 2px solid #94A3B8;
+      border-radius: 12px;
+      padding: 16px 8px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: var(--text-color);
+      cursor: pointer;
+    }
+    .option-btn.correct {
+      background: var(--correct-color);
+      color: #FFFFFF;
+      border-color: var(--correct-color);
+    }
+    .option-btn.incorrect {
+      background: var(--incorrect-color);
+      color: #FFFFFF;
+      border-color: var(--incorrect-color);
+    }
+
+    .explanation {
+      display: none;
+      background: #F0F9FF;
+      border-left: 5px solid var(--primary-color);
+      padding: 16px;
+      border-radius: 0 12px 12px 0;
+      font-size: 0.92rem;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+    .explanation-group-tag {
+      display: inline-block;
+      background: #1E3A8A;
+      color: #FFFFFF;
+      font-weight: bold;
+      font-size: 0.85rem;
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .explanation-zh {
+      color: #0369A1;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #BAE6FD;
+    }
+
+    .rule-highlight-ja {
+      color: #D97706;
+      font-weight: bold;
+    }
+    .rule-highlight-zh {
+      color: #D97706;
+      font-weight: bold;
+    }
+
+    .next-btn { display: none; }
+
+    .result-container { text-align: center; padding: 10px 0; }
+    .result-badge {
+      width: 140px;
+      height: 140px;
+      margin: 10px auto 20px auto;
+      border-radius: 50%;
+      background: var(--primary-gradient);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.35);
+    }
+    .result-score { font-size: 3.2rem; font-weight: 800; line-height: 1; }
+    .result-score-label { font-size: 0.85rem; opacity: 0.9; margin-top: 4px; }
+    .result-message-box {
+      background: #FEF3C7;
+      border: 2px solid #FCD34D;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .result-message-ja { font-size: 1.25rem; font-weight: bold; color: #92400E; margin-bottom: 4px; }
+    .result-message-zh { font-size: 0.95rem; color: #B45309; }
+    .result-details { font-size: 1rem; font-weight: 600; color: #334155; margin-bottom: 24px; }
+
+    .review-modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      box-sizing: border-box;
+    }
+    .review-modal-content {
+      background: #FFFFFF;
+      width: 100%; max-width: 400px; max-height: 85vh;
+      border-radius: 20px;
+      display: flex; flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+    .review-modal-header {
+      padding: 16px 20px;
+      background: #F8FAFC;
+      border-bottom: 1px solid #E2E8F0;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .review-modal-header h3 { margin: 0; font-size: 1.1rem; color: #1E293B; }
+    .review-close-btn {
+      background: transparent; border: none; font-size: 1.2rem; font-weight: bold; color: #64748B; cursor: pointer;
+    }
+    .review-list {
+      padding: 16px 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px;
+    }
+    .review-item {
+      background: #FEF2F2; border: 1px solid #FECACA; border-radius: 12px; padding: 14px; text-align: left;
+    }
+    .review-item-word { font-size: 1.1rem; font-weight: bold; color: #991B1B; margin-bottom: 4px; }
+    .review-item-answer { font-size: 0.9rem; color: #334155; font-weight: 600; margin-bottom: 6px; }
+    .review-item-rule-ja { font-size: 0.8rem; color: #475569; border-top: 1px dashed #FCA5A5; padding-top: 6px; margin-top: 4px; line-height: 1.4; }
+    .review-item-rule-zh { font-size: 0.75rem; color: #0369A1; margin-top: 4px; line-height: 1.4; }
+
+    .copyright {
+      margin-top: 28px; padding-top: 16px; border-top: 1px dashed #E2E8F0; text-align: center; font-size: 0.75rem; color: #94A3B8;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-container">
+  <div class="header-area">
+    <h1>動詞のた形 練習</h1>
+    <div class="subtitle">動詞「た形」練習 App / <span lang="zh-TW">動詞「た形」練習</span></div>
+
+    <div class="header-bgm-control">
+      <span class="header-bgm-label">🎵 BGM</span>
+      <div class="bgm-toggle-group">
+        <button type="button" class="bgm-btn active" id="bgm-on-btn" onclick="setBGM(true)">ON</button>
+        <button type="button" class="bgm-btn" id="bgm-off-btn" onclick="setBGM(false)">OFF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- スタート画面 -->
+  <div class="start-container" id="start-screen">
+    <div class="start-badge">JAPANESE QUIZ</div>
+    <div class="start-icon-wrapper">
+      <div class="start-icon">📝</div>
+    </div>
+    <div class="start-title">準備はOK？</div>
+
+    <div class="start-desc-card">
+      <div class="start-desc-ja">全20問の「た形」ランダムクイズに挑戦しよう！<br><span style="font-size: 0.85rem; color: #2563EB;">※できるだけ音読しながら練習してみましょう！</span></div>
+      <div class="start-desc-zh" lang="zh-TW">挑戰 20 題動詞「た形」隨機測驗！<br><span style="font-size: 0.8rem; color: #2563EB;">※請儘量邊大聲朗讀邊練習吧！</span></div>
+    </div>
+
+    <button class="start-btn" onclick="startNewGame()">
+      <span>練習を開始する / <span lang="zh-TW">開始練習</span></span> ➔
+    </button>
+  </div>
+
+  <!-- クイズ画面 -->
+  <div class="quiz-container" id="quiz-screen">
+    <div class="progress-wrapper">
+      <div class="progress-info">
+        <span id="remaining-text">残り 20 問</span>
+        <span class="progress-text" id="progress">1 / 20</span>
+      </div>
+      <div class="progress-bar-container">
+        <div class="progress-bar-fill" id="progress-bar-fill"></div>
+      </div>
+    </div>
+
+    <p class="instruction">
+      正確な「た形」を選んでください<br>
+      <span style="font-size: 0.8rem; color: #64748B;" lang="zh-TW">請選擇正確的「た形」</span>
+    </p>
+
+    <div class="card">
+      <div class="question-word" id="verb-masu"><ruby>買<rt>か</rt></ruby>います</div>
+    </div>
+
+    <div class="options-grid" id="options"></div>
+
+    <div class="explanation" id="explanation">
+      <div class="explanation-group-tag" id="verb-group">1グループ</div>
+      <div id="rule-ja"></div>
+      <div class="explanation-zh" id="rule-zh" lang="zh-TW"></div>
+    </div>
+
+    <button class="next-btn" id="next-btn" onclick="nextQuestion()">
+      次の問題へ / <span lang="zh-TW">下一題</span>
+    </button>
+  </div>
+
+  <!-- 評価・結果画面 -->
+  <div class="result-container" id="result-screen">
+    <div class="result-badge">
+      <div class="result-score" id="final-score-num">0</div>
+      <div class="result-score-label">点 / <span lang="zh-TW">分</span></div>
+    </div>
+
+    <div class="result-details" id="correct-count-text">20問中 0問正解</div>
+
+    <div class="result-message-box">
+      <div class="result-message-ja" id="msg-ja">お疲れ様でした！</div>
+      <div class="result-message-zh" id="msg-zh" lang="zh-TW">辛苦了！</div>
+    </div>
+
+    <button class="review-open-btn" id="review-open-btn" onclick="openReviewModal()" style="display: none;">
+      📖 間違いノートを見る / <span lang="zh-TW">查看錯題本</span>
+    </button>
+
+    <button class="retry-btn" onclick="startNewGame()" style="margin-top: 8px;">
+      もう一度挑戦する / <span lang="zh-TW">再試一次</span>
+    </button>
+  </div>
+
+  <footer class="copyright">
+    © <span id="copyright-year"></span> AZ All Rights Reserved.
+  </footer>
+</div>
+
+<!-- 間違いノート モーダル -->
+<div class="review-modal" id="review-modal">
+  <div class="review-modal-content">
+    <div class="review-modal-header">
+      <h3>📖 間違いノート / <span lang="zh-TW">錯題本</span></h3>
+      <button class="review-close-btn" onclick="closeReviewModal()">✕</button>
+    </div>
+    <div class="review-list" id="review-list"></div>
+  </div>
+</div>
+
+<script>
+  const originalVerbs = [
+    // 1グループ（い・ち・り → 〜った）
+    { masu: "<ruby>買<rt>か</rt></ruby>います", group: "1グループ", answer: "<ruby>買<rt>か</rt></ruby>った", options: ["<ruby>買<rt>か</rt></ruby>った", "<ruby>買<rt>か</rt></ruby>いた", "<ruby>買<rt>か</rt></ruby>んだ", "<ruby>買<rt>か</rt></ruby>いだ"], ruleJa: "<span class='rule-highlight-ja'>1グループ：い・ち・り → 〜った</span><br>「買います」は「買った」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第1類：い・ち・り → 〜った</span><br>「買います」變成「買った」。" },
+    { masu: "<ruby>待<rt>ま</rt></ruby>ちます", group: "1グループ", answer: "<ruby>待<rt>ま</rt></ruby>った", options: ["<ruby>待<rt>ま</rt></ruby>った", "<ruby>待<rt>ま</rt></ruby>ちた", "<ruby>待<rt>ま</rt></ruby>んだ", "<ruby>待<rt>ま</rt></ruby>いだ"], ruleJa: "<span class='rule-highlight-ja'>1グループ：い・ち・り → 〜った</span><br>「待ちます」は「待った」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第1類：い・ち・り → 〜った</span><br>「待ちます」變成「待った」。" },
+    { masu: "<ruby>立<rt>た</rt></ruby>ちます", group: "1グループ", answer: "<ruby>立<rt>た</rt></ruby>った", options: ["<ruby>立<rt>た</rt></ruby>った", "<ruby>立<rt>た</rt></ruby>ちた", "<ruby>立<rt>た</rt></ruby>んだ", "<ruby>立<rt>た</rt></ruby>いた"], ruleJa: "<span class='rule-highlight-ja'>1グループ：い・ち・り → 〜った</span><br>「立ちます」は「立った」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第1類：い・ち・り → 〜った</span><br>「立ちます」變成「立った」。" },
+    { masu: "<ruby>持<rt>も</rt></ruby>ちます", group: "1グループ", answer: "<ruby>持<rt>も</rt></ruby>った", options: ["<ruby>持<rt>も</rt></ruby>った", "<ruby>持<rt>も</rt></ruby>ちた", "<ruby>持<rt>も</rt></ruby>んだ", "<ruby>持<rt>も</rt></ruby>いた"], ruleJa: "<span class='rule-highlight-ja'>1グループ：い・ち・り → 〜った</span><br>「持ちます」は「持った」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第1類：い・ち・り → 〜った</span><br>「持ちます」變成「持った」。" },
+    { masu: "<ruby>帰<rt>かえ</rt></ruby>ります", group: "1グループ", answer: "<ruby>帰<rt>かえ</rt></ruby>った", options: ["<ruby>帰<rt>かえ</rt></ruby>った", "<ruby>帰<rt>かえ</rt></ruby>りた", "<ruby>帰<rt>かえ</rt></ruby>んだ", "<ruby>帰<rt>かえ</rt></ruby>らた"], ruleJa: "<span class='rule-highlight-ja'>1グループ：い・ち・り → 〜った</span><br>「帰ります」は「帰った」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第1類：い・ち・り → 〜った</span><br>「帰ります」變成「帰った」。" },
+    { masu: "<ruby>作<rt>つく</rt></ruby>ります", group: "1グループ", answer: "<ruby>作<rt>つく</rt></ruby>った", options: ["<ruby>作<rt>つく</rt></ruby>った", "<ruby>作<rt>つく</rt></ruby>りた", "<ruby>作<rt>つく</rt></ruby>んだ", "<ruby>作<rt>つく</rt></ruby>らた"], ruleJa: "<span class='rule-highlight-ja'>1グループ：い・ち・り → 〜った</span><br>「作ります」は「作った」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第1類：い・ち・り → 〜った</span><br>「作ります」變成「作った」。" },
+    { masu: "<ruby>終<rt>お</rt></ruby>わります", group: "1グループ", answer: "<ruby>終<rt>お</rt></ruby>わった", options: ["<ruby>終<rt>お</rt></ruby>わった", "<ruby>終<rt>お</rt></ruby>わりた", "<ruby>終<rt>お</rt></ruby>わんだ", "<ruby>終<rt>お</rt></ruby>わらた"], ruleJa: "<span class='rule-highlight-ja'>1グループ：い・ち・り → 〜った</span><br>「終わります」は「終わった」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第1類：い・ち・り → 〜った</span><br>「終わります」變成「終わった」。" },
+    { masu: "<ruby>撮<rt>と</rt></ruby>ります", group: "1グループ", answer: "<ruby>撮<rt>と</rt></ruby>った", options: ["<ruby>撮<rt>と</rt></ruby>った", "<ruby>撮<rt>と</rt></ruby>りた", "<ruby>撮<rt>と</rt></ruby>んだ", "<ruby>撮<rt>と</rt></ruby>いた"], ruleJa: "<span class='rule-highlight-ja'>1グループ：い・ち・り → 〜った</span><br>「撮ります」は「撮った」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第1類：い・ち・り → 〜った</span><br>「撮ります」變成「撮った」。" },
+    { masu: "<ruby>切<rt>き</rt></ruby>ります", group: "1グループ", answer: "<ruby>切<rt>き</rt></ruby>った", options: ["<ruby>切<rt>き</rt></ruby>った", "<ruby>切<rt>き</rt></ruby>りた", "<ruby>切<rt>き</rt></ruby>んだ", "<ruby>切<rt>き</rt></ruby>いた"], ruleJa: "<span class='rule-highlight-ja'>1グループ：い・ち・り → 〜った</span><br>「切ります」は「切った」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第1類：い・ち・り → 〜った</span><br>「切ります」變成「切った」。" },
+    { masu: "<ruby>送<rt>おく</rt></ruby>ります", group: "1グループ", answer: "<ruby>送<rt>おく</rt></ruby>った", options: ["<ruby>送<rt>おく</rt></ruby>った", "<ruby>送<rt>おく</rt></ruby>りた", "<ruby>送<rt>おく</rt></ruby>んだ", "<ruby>送<rt>おく</rt></ruby>らた"], ruleJa: "<span class='rule-highlight-ja'>1グループ：い・ち・り → 〜った</span><br>「送ります」は「送った」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第1類：い・ち・り → 〜った</span><br>「送ります」變成「送った」。" },
+    { masu: "もらいます", group: "1グループ", answer: "もらった", options: ["もらった", "もらいた", "もらんだ", "もらわった"], ruleJa: "<span class='rule-highlight-ja'>1グループ：い・ち・り → 〜った</span><br>「もらいます」は「もらった」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第1類：い・ち・り → 〜った</span><br>「もらいます」變成「もらった」。" },
+    { masu: "<ruby>習<rt>なら</rt></ruby>います", group: "1グループ", answer: "<ruby>習<rt>なら</rt></ruby>った", options: ["<ruby>習<rt>なら</rt></ruby>った", "<ruby>習<rt>なら</rt></ruby>いた", "<ruby>習<rt>なら</rt></ruby>んだ", "<ruby>習<rt>なら</rt></ruby>わった"], ruleJa: "<span class='rule-highlight-ja'>1グループ：い・ち・り → 〜った</span><br>「習います」は「習った」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第1類：い・ち・り → 〜った</span><br>「習います」變成「習った」。" },
+    { masu: "わかります", group: "1グループ", answer: "わかった", options: ["わかった", "わかりた", "わかんだ", "わからた"], ruleJa: "<span class='rule-highlight-ja'>1グループ：い・ち・り → 〜った</span><br>「わかります」は「わかった」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第1類：い・ち・り → 〜った</span><br>「わかります」變成「わかった」。" },
+    { masu: "かかります", group: "1グループ", answer: "かかった", options: ["かかった", "かかりた", "かかんだ", "かからた"], ruleJa: "<span class='rule-highlight-ja'>1グループ：い・ち・り → 〜った</span><br>「かかります」は「かかった」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第1類：い・ち・り → 〜った</span><br>「かかります」變成「かかった」。" },
+    { masu: "<ruby>会<rt>あ</rt></ruby>います", group: "1グループ", answer: "<ruby>会<rt>あ</rt></ruby>った", options: ["<ruby>会<rt>あ</rt></ruby>った", "<ruby>会<rt>あ</rt></ruby>いた", "<ruby>会<rt>あ</rt></ruby>んだ", "<ruby>会<rt>あ</rt></ruby>わった"], ruleJa: "<span class='rule-highlight-ja'>1グループ：い・ち・り → 〜った</span><br>「会います」は「会った」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第1類：い・ち・り → 〜った</span><br>「会います」變成「会った」。" },
+    { masu: "<ruby>吸<rt>す</rt></ruby>います", group: "1グループ", answer: "<ruby>吸<rt>す</rt></ruby>った", options: ["<ruby>吸<rt>す</rt></ruby>った", "<ruby>吸<rt>す</rt></ruby>いた", "<ruby>吸<rt>す</rt></ruby>んだ", "<ruby>吸<rt>す</rt></ruby>わった"], ruleJa: "<span class='rule-highlight-ja'>1グループ：い・ち・り → 〜った</span><br>「吸います」は「吸った」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第1類：い・ち・り → 〜った</span><br>「吸います」變成「吸った」。" },
+    { masu: "<ruby>使<rt>つか</rt></ruby>います", group: "1グループ", answer: "<ruby>使<rt>つか</rt></ruby>った", options: ["<ruby>使<rt>つか</rt></ruby>った", "<ruby>使<rt>つか</rt></ruby>いた", "<ruby>使<rt>つか</rt></ruby>んだ", "<ruby>使<rt>つか</rt></ruby>わった"], ruleJa: "<span class='rule-highlight-ja'>1グループ：い・ち・り → 〜った</span><br>「使います」は「使った」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第1類：い・ち・り → 〜った</span><br>「使います」變成「使った」。" },
+    { masu: "<ruby>払<rt>はら</rt></ruby>います", group: "1グループ", answer: "<ruby>払<rt>はら</rt></ruby>った", options: ["<ruby>払<rt>はら</rt></ruby>った", "<ruby>払<rt>はら</rt></ruby>いた", "<ruby>払<rt>はら</rt></ruby>んだ", "<ruby>払<rt>はら</rt></ruby>わった"], ruleJa: "<span class='rule-highlight-ja'>1グループ：い・ち・り → 〜った</span><br>「払います」は「払った」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第1類：い・ち・り → 〜った</span><br>「払います」變成「払った」。" },
+    { masu: "<ruby>売<rt>う</rt></ruby>ります", group: "1グループ", answer: "<ruby>売<rt>う</rt></ruby>った", options: ["<ruby>売<rt>う</rt></ruby>った", "<ruby>売<rt>う</rt></ruby>りた", "<ruby>売<rt>う</rt></ruby>んだ", "<ruby>売<rt>う</rt></ruby>らた"], ruleJa: "<span class='rule-highlight-ja'>1グループ：い・ち・り → 〜った</span><br>「売ります」は「売った」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第1類：い・ち・り → 〜った</span><br>「売ります」變成「売った」。" },
+    { masu: "<ruby>知<rt>し</rt></ruby>ります", group: "1グループ", answer: "<ruby>知<rt>し</rt></ruby>った", options: ["<ruby>知<rt>し</rt></ruby>った", "<ruby>知<rt>し</rt></ruby>りた", "<ruby>知<rt>し</rt></ruby>んだ", "<ruby>知<rt>し</rt></ruby>らた"], ruleJa: "<span class='rule-highlight-ja'>1グループ：い・ち・り → 〜った</span><br>「知ります」は「知った」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第1類：い・ち・り → 〜った</span><br>「知ります」變成「知った」。" },
+    { masu: "<ruby>乗<rt>の</rt></ruby>ります", group: "1グループ", answer: "<ruby>乗<rt>の</rt></ruby>った", options: ["<ruby>乗<rt>の</rt></ruby>った", "<ruby>乗<rt>の</rt></ruby>りた", "<ruby>乗<rt>の</rt></ruby>んだ", "<ruby>乗<rt>の</rt></ruby>らた"], ruleJa: "<span class='rule-highlight-ja'>1グループ：い・ち・り → 〜った</span><br>「乗ります」は「乗った」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第1類：い・ち・り → 〜った</span><br>「乗ります」變成「乗った」。" },
+    { masu: "<ruby>座<rt>すわ</rt></ruby>ります", group: "1グループ", answer: "<ruby>座<rt>すわ</rt></ruby>った", options: ["<ruby>座<rt>すわ</rt></ruby>った", "<ruby>座<rt>すわ</rt></ruby>りた", "<ruby>座<rt>すわ</rt></ruby>んだ", "<ruby>座<rt>すわ</rt></ruby>らた"], ruleJa: "<span class='rule-highlight-ja'>1グループ：い・ち・り → 〜った</span><br>「座ります」は「座った」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第1類：い・ち・り → 〜った</span><br>「座ります」變成「座った」。" },
+    { masu: "<ruby>取<rt>と</rt></ruby>ります", group: "1グループ", answer: "<ruby>取<rt>と</rt></ruby>った", options: ["<ruby>取<rt>と</rt></ruby>った", "<ruby>取<rt>と</rt></ruby>りた", "<ruby>取<rt>と</rt></ruby>んだ", "<ruby>取<rt>と</rt></ruby>らた"], ruleJa: "<span class='rule-highlight-ja'>1グループ：い・ち・り → 〜った</span><br>「取ります」は「取った」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第1類：い・ち・り → 〜った</span><br>「取ります」變成「取った」。" },
+    { masu: "<ruby>手<rt>て</rt></ruby><ruby>伝<rt>つだ</rt></ruby>います", group: "1グループ", answer: "<ruby>手<rt>て</rt></ruby><ruby>伝<rt>つだ</rt></ruby>った", options: ["<ruby>手<rt>て</rt></ruby><ruby>伝<rt>つだ</rt></ruby>った", "<ruby>手<rt>て</rt></ruby><ruby>伝<rt>つだ</rt></ruby>いた", "<ruby>手<rt>て</rt></ruby><ruby>伝<rt>つだ</rt></ruby>んだ", "<ruby>手<rt>て</rt></ruby><ruby>伝<rt>つだ</rt></ruby>わった"], ruleJa: "<span class='rule-highlight-ja'>1グループ：い・ち・り → 〜った</span><br>「手伝います」は「手伝った」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第1類：い・ち・り → 〜った</span><br>「手伝います」變成「手伝った」。" },
+    { masu: "<ruby>入<rt>はい</rt></ruby>ります", group: "1グループ", answer: "<ruby>入<rt>はい</rt></ruby>った", options: ["<ruby>入<rt>はい</rt></ruby>った", "<ruby>入<rt>はい</rt></ruby>りた", "<ruby>入<rt>はい</rt></ruby>んだ", "<ruby>入<rt>はい</rt></ruby>らた"], ruleJa: "<span class='rule-highlight-ja'>1グループ：い・ち・り → 〜った</span><br>「入ります」は「入った」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第1類：い・ち・り → 〜った</span><br>「入ります」變成「入った」。" },
+    { masu: "(<ruby>雨<rt>あめ</rt></ruby>が)<ruby>降<rt>ふ</rt></ruby>ります", group: "1グループ", answer: "<ruby>降<rt>ふ</rt></ruby>った", options: ["<ruby>降<rt>ふ</rt></ruby>った", "<ruby>降<rt>ふ</rt></ruby>りた", "<ruby>降<rt>ふ</rt></ruby>んだ", "<ruby>降<rt>ふ</rt></ruby>らた"], ruleJa: "<span class='rule-highlight-ja'>1グループ：い・ち・り → 〜った</span><br>雨が降るの「降ります(ふります)」は「降った」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第1類：い・ち・り → 〜った</span><br>下雨的「降ります(ふります)」變成「降った」。" },
+    { masu: "あります", group: "1グループ（例外）", answer: "あった", options: ["あった", "ありた", "あんだ", "あらた"], ruleJa: "<span class='rule-highlight-ja'>1グループ（例外）：り → 〜った</span><br>⚠️「あります」は「あった」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第1類（例外）：り → 〜った</span><br>⚠️「あります」變成「あった」。" },
+
+    // 1グループ（例外：行きます → 行った）
+    { masu: "<ruby>行<rt>い</rt></ruby>きます", group: "1グループ（例外）", answer: "<ruby>行<rt>い</rt></ruby>った", options: ["<ruby>行<rt>い</rt></ruby>った", "<ruby>行<rt>い</rt></ruby>いた", "<ruby>行<rt>い</rt></ruby>きた", "<ruby>行<rt>い</rt></ruby>んだ"], ruleJa: "<span class='rule-highlight-ja'>1グループ（例外）</span><br>⚠️「行きます」は「行いた」じゃなくて、「行った（いった）」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第1類（例外）</span><br>⚠️「行きます」不是「行いた」，而是變成「行った（いった）」。" },
+    { masu: "<ruby>持<rt>も</rt></ruby>って<ruby>行<rt>い</rt></ruby>きます", group: "1グループ（例外）", answer: "<ruby>持<rt>も</rt></ruby>って<ruby>行<rt>い</rt></ruby>った", options: ["<ruby>持<rt>も</rt></ruby>って<ruby>行<rt>い</rt></ruby>った", "<ruby>持<rt>も</rt></ruby>って<ruby>行<rt>い</rt></ruby>いた", "<ruby>持<rt>も</rt></ruby>って<ruby>行<rt>い</rt></ruby>きた", "<ruby>持<rt>も</rt></ruby>って<ruby>行<rt>い</rt></ruby>んだ"], ruleJa: "<span class='rule-highlight-ja'>1グループ（例外）</span><br>⚠️「持って行きます」は「持って行いた」じゃなくて、「持って行った」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第1類（例外）</span><br>⚠️「持って行きます」不是「持って行いた」，而是變成「持って行った」。" },
+
+    // 1グループ（に・び・み → 〜んだ）
+    { masu: "<ruby>死<rt>し</rt></ruby>にます", group: "1グループ", answer: "<ruby>死<rt>し</rt></ruby>んだ", options: ["<ruby>死<rt>し</rt></ruby>んだ", "<ruby>死<rt>し</rt></ruby>にた", "<ruby>死<rt>し</rt></ruby>った", "<ruby>死<rt>し</rt></ruby>なた"], ruleJa: "<span class='rule-highlight-ja'>1グループ：に・び・み → 〜んだ</span><br>「死にます」は「死んだ」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第1類：に・び・み → 〜んだ</span><br>「死にます」變成「死んだ」。" },
+    { masu: "<ruby>遊<rt>あそ</rt></ruby>びます", group: "1グループ", answer: "<ruby>遊<rt>あそ</rt></ruby>んだ", options: ["<ruby>遊<rt>あそ</rt></ruby>んだ", "<ruby>遊<rt>あそ</rt></ruby>びた", "<ruby>遊<rt>あそ</rt></ruby>った", "<ruby>遊<rt>あそ</rt></ruby>ばた"], ruleJa: "<span class='rule-highlight-ja'>1グループ：に・び・み → 〜んだ</span><br>「遊びます」は「遊んだ」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第1類：に・び・み → 〜んだ</span><br>「遊びます」變成「遊んだ」。" },
+    { masu: "<ruby>呼<rt>よ</rt></ruby>びます", group: "1グループ", answer: "<ruby>呼<rt>よ</rt></ruby>んだ", options: ["<ruby>呼<rt>よ</rt></ruby>んだ", "<ruby>呼<rt>よ</rt></ruby>びた", "<ruby>呼<rt>よ</rt></ruby>った", "<ruby>呼<rt>よ</rt></ruby>ばた"], ruleJa: "<span class='rule-highlight-ja'>1グループ：に・び・み → 〜んだ</span><br>「呼びます」は「呼んだ」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第1類：に・び・み → 〜んだ</span><br>「呼びます」變成「呼んだ」。" },
+    { masu: "<ruby>読<rt>よ</rt></ruby>みます", group: "1グループ", answer: "<ruby>読<rt>よ</rt></ruby>んだ", options: ["<ruby>読<rt>よ</rt></ruby>んだ", "<ruby>読<rt>よ</rt></ruby>みた", "<ruby>読<rt>よ</rt></ruby>った", "<ruby>読<rt>よ</rt></ruby>また"], ruleJa: "<span class='rule-highlight-ja'>1グループ：に・び・み → 〜んだ</span><br>「読みます」は「読んだ」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第1類：に・び・み → 〜んだ</span><br>「読みます」變成「読んだ」。" },
+    { masu: "<ruby>飲<rt>の</rt></ruby>みます", group: "1グループ", answer: "<ruby>飲<rt>の</rt></ruby>んだ", options: ["<ruby>飲<rt>の</rt></ruby>んだ", "<ruby>飲<rt>の</rt></ruby>みた", "<ruby>飲<rt>の</rt></ruby>った", "<ruby>飲<rt>の</rt></ruby>また"], ruleJa: "<span class='rule-highlight-ja'>1グループ：に・び・み → 〜んだ</span><br>「飲みます」は「飲んだ」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第1類：に・び・み → 〜んだ</span><br>「飲みます」變成「飲んだ」。" },
+    { masu: "<ruby>休<rt>やす</rt></ruby>みます", group: "1グループ", answer: "<ruby>休<rt>やす</rt></ruby>んだ", options: ["<ruby>休<rt>やす</rt></ruby>んだ", "<ruby>休<rt>やす</rt></ruby>みた", "<ruby>休<rt>やす</rt></ruby>った", "<ruby>休<rt>やす</rt></ruby>また"], ruleJa: "<span class='rule-highlight-ja'>1グループ：に・び・み → 〜んだ</span><br>「休みます」は「休んだ」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第1類：に・び・み → 〜んだ</span><br>「休みます」變成「休んだ」。" },
+    { masu: "<ruby>住<rt>す</rt></ruby>みます", group: "1グループ", answer: "<ruby>住<rt>す</rt></ruby>んだ", options: ["<ruby>住<rt>す</rt></ruby>んだ", "<ruby>住<rt>す</rt></ruby>みた", "<ruby>住<rt>す</rt></ruby>った", "<ruby>住<rt>す</rt></ruby>また"], ruleJa: "<span class='rule-highlight-ja'>1グループ：に・び・み → 〜んだ</span><br>「住みます」は「住んだ」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第1類：に・び・み → 〜んだ</span><br>「住みます」變成「住んだ」。" },
+
+    // 1グループ（き → 〜いた、ぎ → 〜いだ）
+    { masu: "<ruby>書<rt>か</rt></ruby>きます", group: "1グループ", answer: "<ruby>書<rt>か</rt></ruby>いた", options: ["<ruby>書<rt>か</rt></ruby>いた", "<ruby>書<rt>か</rt></ruby>きった", "<ruby>書<rt>か</rt></ruby>いだ", "<ruby>書<rt>か</rt></ruby>きた"], ruleJa: "<span class='rule-highlight-ja'>1グループ：き → 〜いた</span><br>「書きます」は「書いた」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第1類：き → 〜いた</span><br>「書きます」變成「書いた」。" },
+    { masu: "<ruby>聞<rt>き</rt></ruby>きます", group: "1グループ", answer: "<ruby>聞<rt>き</rt></ruby>いた", options: ["<ruby>聞<rt>き</rt></ruby>いた", "<ruby>聞<rt>き</rt></ruby>きった", "<ruby>聞<rt>き</rt></ruby>いだ", "<ruby>聞<rt>き</rt></ruby>きた"], ruleJa: "<span class='rule-highlight-ja'>1グループ：き → 〜いた</span><br>「聞きます」は「聞いた」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第1類：き → 〜いた</span><br>「聞きます」變成「聞いた」。" },
+    { masu: "<ruby>働<rt>はたら</rt></ruby>きます", group: "1グループ", answer: "<ruby>働<rt>はたら</rt></ruby>いた", options: ["<ruby>働<rt>はたら</rt></ruby>いた", "<ruby>働<rt>はたら</rt></ruby>きった", "<ruby>働<rt>はたら</rt></ruby>いだ", "<ruby>働<rt>はたら</rt></ruby>きた"], ruleJa: "<span class='rule-highlight-ja'>1グループ：き → 〜いた</span><br>「働きます」は「働いた」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第1類：き → 〜いた</span><br>「働きます」變成「働いた」。" },
+    { masu: "<ruby>置<rt>お</rt></ruby>きます", group: "1グループ", answer: "<ruby>置<rt>お</rt></ruby>いた", options: ["<ruby>置<rt>お</rt></ruby>いた", "<ruby>置<rt>お</rt></ruby>きった", "<ruby>置<rt>お</rt></ruby>いだ", "<ruby>置<rt>お</rt></ruby>きた"], ruleJa: "<span class='rule-highlight-ja'>1グループ：き → 〜いた</span><br>「置きます」は「置いた」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第1類：き → 〜いた</span><br>「置きます」變成「置いた」。" },
+    { masu: "<ruby>泳<rt>およ</rt></ruby>ぎます", group: "1グループ", answer: "<ruby>泳<rt>およ</rt></ruby>いだ", options: ["<ruby>泳<rt>およ</rt></ruby>いだ", "<ruby>泳<rt>およ</rt></ruby>いた", "<ruby>泳<rt>およ</rt></ruby>ぎった", "<ruby>泳<rt>およ</rt></ruby>ぎた"], ruleJa: "<span class='rule-highlight-ja'>1グループ：ぎ → 〜いだ</span><br>「泳ぎます」は「泳いだ」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第1類：ぎ → 〜いだ</span><br>「泳ぎます」變成「泳いだ」。" },
+    { masu: "<ruby>急<rt>いそ</rt></ruby>ぎます", group: "1グループ", answer: "<ruby>急<rt>いそ</rt></ruby>いだ", options: ["<ruby>急<rt>いそ</rt></ruby>いだ", "<ruby>急<rt>いそ</rt></ruby>いた", "<ruby>急<rt>いそ</rt></ruby>ぎった", "<ruby>急<rt>いそ</rt></ruby>ぎた"], ruleJa: "<span class='rule-highlight-ja'>1グループ：ぎ → 〜いだ</span><br>「急ぎます」は「急いだ」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第1類：ぎ → 〜いだ</span><br>「急ぎます」變成「急いだ」。" },
+    { masu: "<ruby>脱<rt>ぬ</rt></ruby>ぎます", group: "1グループ", answer: "<ruby>脱<rt>ぬ</rt></ruby>いだ", options: ["<ruby>脱<rt>ぬ</rt></ruby>いだ", "<ruby>脱<rt>ぬ</rt></ruby>いた", "<ruby>脱<rt>ぬ</rt></ruby>ぎった", "<ruby>脱<rt>ぬ</rt></ruby>ぎた"], ruleJa: "<span class='rule-highlight-ja'>1グループ：ぎ → 〜いだ</span><br>「脱ぎます」は「脱いだ」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第1類：ぎ → 〜いだ</span><br>「脱ぎます」變成「脱いだ」。" },
+
+    // 1グループ（し → 〜した）
+    { masu: "<ruby>話<rt>はな</rt></ruby>します", group: "1グループ", answer: "<ruby>話<rt>はな</rt></ruby>した", options: ["<ruby>話<rt>はな</rt></ruby>した", "<ruby>話<rt>はな</rt></ruby>さた", "<ruby>話<rt>はな</rt></ruby>しった", "<ruby>話<rt>はな</rt></ruby>すた"], ruleJa: "<span class='rule-highlight-ja'>1グループ：し → 〜した</span><br>「話します」は「話した」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第1類：し → 〜した</span><br>「話します」變成「話した」。" },
+    { masu: "<ruby>貸<rt>か</rt></ruby>します", group: "1グループ", answer: "<ruby>貸<rt>か</rt></ruby>した", options: ["<ruby>貸<rt>か</rt></ruby>した", "<ruby>貸<rt>か</rt></ruby>さた", "<ruby>貸<rt>か</rt></ruby>しった", "<ruby>貸<rt>か</rt></ruby>すた"], ruleJa: "<span class='rule-highlight-ja'>1グループ：し → 〜した</span><br>「貸します」は「貸した」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第1類：し → 〜した</span><br>「貸します」變成「貸した」。" },
+    { masu: "<ruby>消<rt>け</rt></ruby>します", group: "1グループ", answer: "<ruby>消<rt>け</rt></ruby>した", options: ["<ruby>消<rt>け</rt></ruby>した", "<ruby>消<rt>け</rt></ruby>さた", "<ruby>消<rt>け</rt></ruby>しった", "<ruby>消<rt>け</rt></ruby>すた"], ruleJa: "<span class='rule-highlight-ja'>1グループ：し → 〜した</span><br>「消します」は「消した」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第1類：し → 〜した</span><br>「消します」變成「消した」。" },
+    { masu: "<ruby>出<rt>だ</rt></ruby>します", group: "1グループ", answer: "<ruby>出<rt>だ</rt></ruby>した", options: ["<ruby>出<rt>だ</rt></ruby>した", "<ruby>出<rt>だ</rt></ruby>さた", "<ruby>出<rt>だ</rt></ruby>しった", "<ruby>出<rt>だ</rt></ruby>すた"], ruleJa: "<span class='rule-highlight-ja'>1グループ：し → 〜した</span><br>「出します」は「出した」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第1類：し → 〜した</span><br>「出します」變成「出した」。" },
+    { masu: "<ruby>押<rt>お</rt></ruby>します", group: "1グループ", answer: "<ruby>押<rt>お</rt></ruby>した", options: ["<ruby>押<rt>お</rt></ruby>した", "<ruby>押<rt>お</rt></ruby>さた", "<ruby>押<rt>お</rt></ruby>しった", "<ruby>押<rt>お</rt></ruby>すた"], ruleJa: "<span class='rule-highlight-ja'>1グループ：し → 〜した</span><br>「押します」は「押した」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第1類：し → 〜した</span><br>「押します」變成「押した」。" },
+    { masu: "なくします", group: "1グループ", answer: "なくした", options: ["なくした", "なくさた", "なくしった", "なくすた"], ruleJa: "<span class='rule-highlight-ja'>1グループ：し → 〜した</span><br>「なくします」は「なくした」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第1類：し → 〜した</span><br>「なくします」變成「なくした」。" },
+    { masu: "<ruby>返<rt>かえ</rt></ruby>します", group: "1グループ", answer: "<ruby>返<rt>かえ</rt></ruby>した", options: ["<ruby>返<rt>かえ</rt></ruby>した", "<ruby>返<rt>かえ</rt></ruby>さた", "<ruby>返<rt>かえ</rt></ruby>しった", "<ruby>返<rt>かえ</rt></ruby>すた"], ruleJa: "<span class='rule-highlight-ja'>1グループ：し → 〜した</span><br>「返します」は「返した」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第1類：し → 〜した</span><br>「返します」變成「返した」。" },
+
+    // 2グループ（ます → た）
+    { masu: "<ruby>食<rt>た</rt></ruby>べます", group: "2グループ", answer: "<ruby>食<rt>た</rt></ruby>べた", options: ["<ruby>食<rt>た</rt></ruby>べた", "<ruby>食<rt>た</rt></ruby>べった", "<ruby>食<rt>た</rt></ruby>べるた", "<ruby>食<rt>た</rt></ruby>ばた"], ruleJa: "<span class='rule-highlight-ja'>2グループ：ます → た</span><br>「食べます」は「食べた」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第2類：ます → た</span><br>「食べます」變成「食べた」。" },
+    { masu: "<ruby>見<rt>み</rt></ruby>ます", group: "2グループ", answer: "<ruby>見<rt>み</rt></ruby>た", options: ["<ruby>見<rt>み</rt></ruby>た", "<ruby>見<rt>み</rt></ruby>った", "<ruby>見<rt>み</rt></ruby>るた", "<ruby>見<rt>み</rt></ruby>また"], ruleJa: "<span class='rule-highlight-ja'>2グループ：ます → た</span><br>「見ます」は「見た」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第2類：ます → た</span><br>「見ます」變成「見た」。" },
+    { masu: "<ruby>寝<rt>ね</rt></ruby>ます", group: "2グループ", answer: "<ruby>寝<rt>ね</rt></ruby>た", options: ["<ruby>寝<rt>ね</rt></ruby>た", "<ruby>寝<rt>ね</rt></ruby>った", "<ruby>寝<rt>ね</rt></ruby>るた", "<ruby>寝<rt>ね</rt></ruby>また"], ruleJa: "<span class='rule-highlight-ja'>2グループ：ます → た</span><br>「寝ます」は「寝た」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第2類：ます → た</span><br>「寝ます」變成「寝た」。" },
+    { masu: "あげます", group: "2グループ", answer: "あげた", options: ["あげた", "あげった", "あげるた", "あがった"], ruleJa: "<span class='rule-highlight-ja'>2グループ：ます → た</span><br>「あげます」は「あげた」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第2類：ます → た</span><br>「あげます」變成「あげた」。" },
+    { masu: "<ruby>教<rt>おし</rt></ruby>えます", group: "2グループ", answer: "<ruby>教<rt>おし</rt></ruby>えた", options: ["<ruby>教<rt>おし</rt></ruby>えた", "<ruby>教<rt>おし</rt></ruby>えった", "<ruby>教<rt>おし</rt></ruby>えるた", "<ruby>教<rt>おし</rt></ruby>わった"], ruleJa: "<span class='rule-highlight-ja'>2グループ：ます → た</span><br>「教えます」は「教えた」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第2類：ます → た</span><br>「教えます」變成「教えた」。" },
+    { masu: "かけます", group: "2グループ", answer: "かけた", options: ["かけた", "かけった", "かけるた", "かかった"], ruleJa: "<span class='rule-highlight-ja'>2グループ：ます → た</span><br>「かけます」は「かけた」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第2類：ます → た</span><br>「かけます」變成「かけた」。" },
+    { masu: "<ruby>迎<rt>むか</rt></ruby>えます", group: "2グループ", answer: "<ruby>迎<rt>むか</rt></ruby>えた", options: ["<ruby>迎<rt>むか</rt></ruby>えた", "<ruby>迎<rt>むか</rt></ruby>えった", "<ruby>迎<rt>むか</rt></ruby>えるた", "<ruby>迎<rt>むか</rt></ruby>わった"], ruleJa: "<span class='rule-highlight-ja'>2グループ：ます → た</span><br>「迎えます」は「迎えた」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第2類：ます → た</span><br>「迎えます」變成「迎えた」。" },
+    { masu: "<ruby>疲<rt>つか</rt></ruby>れます", group: "2グループ", answer: "<ruby>疲<rt>つか</rt></ruby>れた", options: ["<ruby>疲<rt>つか</rt></ruby>れた", "<ruby>疲<rt>つか</rt></ruby>れった", "<ruby>疲<rt>つか</rt></ruby>れるた", "<ruby>疲<rt>つか</rt></ruby>らた"], ruleJa: "<span class='rule-highlight-ja'>2グループ：ます → た</span><br>「疲れます」は「疲れた」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第2類：ます → た</span><br>「疲れます」變成「疲れた」。" },
+    { masu: "つけます", group: "2グループ", answer: "つけた", options: ["つけた", "つけった", "つけるた", "ついた"], ruleJa: "<span class='rule-highlight-ja'>2グループ：ます → た</span><br>「つけます」は「つけた」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第2類：ます → た</span><br>「つけます」變成「つけた」。" },
+    { masu: "<ruby>開<rt>あ</rt></ruby>けます", group: "2グループ", answer: "<ruby>開<rt>あ</rt></ruby>けた", options: ["<ruby>開<rt>あ</rt></ruby>けた", "<ruby>開<rt>あ</rt></ruby>けった", "<ruby>開<rt>あ</rt></ruby>けるた", "<ruby>開<rt>あ</rt></ruby>いた"], ruleJa: "<span class='rule-highlight-ja'>2グループ：ます → た</span><br>「開けます」は「開けた」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第2類：ます → た</span><br>「開けます」變成「開けた」。" },
+    { masu: "<ruby>閉<rt>し</rt></ruby>めます", group: "2グループ", answer: "<ruby>閉<rt>し</rt></ruby>めた", options: ["<ruby>閉<rt>し</rt></ruby>めた", "<ruby>閉<rt>し</rt></ruby>めった", "<ruby>閉<rt>し</rt></ruby>めるた", "<ruby>閉<rt>し</rt></ruby>まった"], ruleJa: "<span class='rule-highlight-ja'>2グループ：ます → た</span><br>「閉めます」は「閉めた」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第2類：ます → た</span><br>「閉めます」變成「閉めた」。" },
+    { masu: "<ruby>止<rt>と</rt></ruby>めます", group: "2グループ", answer: "<ruby>止<rt>と</rt></ruby>めた", options: ["<ruby>止<rt>と</rt></ruby>めた", "<ruby>止<rt>と</rt></ruby>めった", "<ruby>止<rt>と</rt></ruby>めるた", "<ruby>止<rt>と</rt></ruby>まった"], ruleJa: "<span class='rule-highlight-ja'>2グループ：ます → た</span><br>「止めます」は「止めた」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第2類：ます → た</span><br>「止めます」變成「止めた」。" },
+    { masu: "<ruby>見<rt>み</rt></ruby>せます", group: "2グループ", answer: "<ruby>見<rt>み</rt></ruby>せた", options: ["<ruby>見<rt>み</rt></ruby>せた", "<ruby>見<rt>み</rt></ruby>せった", "<ruby>見<rt>み</rt></ruby>せるた", "<ruby>見<rt>み</rt></ruby>た"], ruleJa: "<span class='rule-highlight-ja'>2グループ：ます → た</span><br>「見せます」は「見せた」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第2類：ます → た</span><br>「見せます」變成「見せた」。" },
+    { masu: "<ruby>教<rt>おし</rt></ruby>えます", group: "2グループ", answer: "<ruby>教<rt>おし</rt></ruby>えた", options: ["<ruby>教<rt>おし</rt></ruby>えた", "<ruby>教<rt>おし</rt></ruby>えった", "<ruby>教<rt>おし</rt></ruby>えるた", "<ruby>教<rt>おし</rt></ruby>わった"], ruleJa: "<span class='rule-highlight-ja'>2グループ：ます → た</span><br>「教えます」は「教えた」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第2類：ます → た</span><br>「教えます」變成「教えた」。" },
+    { masu: "<ruby>乗<rt>の</rt></ruby>り<ruby>換<rt>か</rt></ruby>えます", group: "2グループ", answer: "<ruby>乗<rt>の</rt></ruby>り<ruby>換<rt>か</rt></ruby>えた", options: ["<ruby>乗<rt>の</rt></ruby>り<ruby>換<rt>か</rt></ruby>えた", "<ruby>乗<rt>の</rt></ruby>り<ruby>換<rt>か</rt></ruby>えった", "<ruby>乗<rt>の</rt></ruby>り<ruby>換<rt>か</rt></ruby>えるた", "<ruby>乗<rt>の</rt></ruby>り<ruby>換<rt>か</rt></ruby>わった"], ruleJa: "<span class='rule-highlight-ja'>2グループ：ます → た</span><br>「乗り換えます」は「乗り換えた」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第2類：ます → た</span><br>「乗り換えます」變成「乗り換えた」。" },
+    { masu: "<ruby>入<rt>い</rt></ruby>れます", group: "2グループ", answer: "<ruby>入<rt>い</rt></ruby>れた", options: ["<ruby>入<rt>い</rt></ruby>れた", "<ruby>入<rt>い</rt></ruby>れった", "<ruby>入<rt>い</rt></ruby>れるた", "<ruby>入<rt>い</rt></ruby>った"], ruleJa: "<span class='rule-highlight-ja'>2グループ：ます → た</span><br>「入れます」は「入れた」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第2類：ます → た</span><br>「入れます」變成「入れた」。" },
+    { masu: "<ruby>出<rt>で</rt></ruby>ます", group: "2グループ", answer: "<ruby>出<rt>で</rt></ruby>た", options: ["<ruby>出<rt>で</rt></ruby>た", "<ruby>出<rt>で</rt></ruby>った", "<ruby>出<rt>で</rt></ruby>るた", "<ruby>出<rt>で</rt></ruby>した"], ruleJa: "<span class='rule-highlight-ja'>2グループ：ます → た</span><br>「出ます」は「出た」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第2類：ます → た</span><br>「出ます」變成「出た」。" },
+    { masu: "<ruby>下<rt>さ</rt></ruby>げます", group: "2グループ", answer: "<ruby>下<rt>さ</rt></ruby>げた", options: ["<ruby>下<rt>さ</rt></ruby>げた", "<ruby>下<rt>さ</rt></ruby>げった", "<ruby>下<rt>さ</rt></ruby>げるた", "<ruby>下<rt>さ</rt></ruby>がった"], ruleJa: "<span class='rule-highlight-ja'>2グループ：ます → た</span><br>「下げます」は「下げた」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第2類：ます → た</span><br>「下げます」變成「下げた」。" },
+    { masu: "<ruby>始<rt>はじ</rt></ruby>めます", group: "2グループ", answer: "<ruby>始<rt>はじ</rt></ruby>めた", options: ["<ruby>始<rt>はじ</rt></ruby>めた", "<ruby>始<rt>はじ</rt></ruby>めった", "<ruby>始<rt>はじ</rt></ruby>めるた", "<ruby>始<rt>はじ</rt></ruby>まった"], ruleJa: "<span class='rule-highlight-ja'>2グループ：ます → た</span><br>「始めます」は「始めた」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第2類：ます → た</span><br>「始めます」變成「始めた」。" },
+    { masu: "<ruby>覚<rt>おぼ</rt></ruby>えます", group: "2グループ", answer: "<ruby>覚<rt>おぼ</rt></ruby>えた", options: ["<ruby>覚<rt>おぼ</rt></ruby>えた", "<ruby>覚<rt>おぼ</rt></ruby>えった", "<ruby>覚<rt>おぼ</rt></ruby>えるた", "<ruby>覚<rt>おぼ</rt></ruby>わった"], ruleJa: "<span class='rule-highlight-ja'>2グループ：ます → た</span><br>「覚えます」は「覚えた」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第2類：ます → た</span><br>「覚えます」變成「覚えた」。" },
+    { masu: "<ruby>忘<rt>わす</rt></ruby>れます", group: "2グループ", answer: "<ruby>忘<rt>わす</rt></ruby>れた", options: ["<ruby>忘<rt>わす</rt></ruby>れた", "<ruby>忘<rt>わす</rt></ruby>れった", "<ruby>忘<rt>わす</rt></ruby>れるた", "<ruby>忘<rt>わす</rt></ruby>らた"], ruleJa: "<span class='rule-highlight-ja'>2グループ：ます → た</span><br>「忘れます」は「忘れた」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第2類：ます → た</span><br>「忘れます」變成「忘れた」。" },
+    { masu: "<ruby>出<rt>で</rt></ruby>かけます", group: "2グループ", answer: "<ruby>出<rt>で</rt></ruby>かけた", options: ["<ruby>出<rt>で</rt></ruby>かけた", "<ruby>出<rt>で</rt></ruby>かけった", "<ruby>出<rt>で</rt></ruby>かけるた", "<ruby>出<rt>で</rt></ruby>かった"], ruleJa: "<span class='rule-highlight-ja'>2グループ：ます → た</span><br>「出かけます」は「出かけた」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第2類：ます → た</span><br>「出かけます」變成「出かけた」。" },
+    { masu: "います", group: "2グループ（例外）", answer: "いた", options: ["いた", "いった", "いきた", "あた"], ruleJa: "<span class='rule-highlight-ja'>2グループ（例外）</span><br>⚠️「います」は1グループじゃないので「いった」じゃなく、「いた」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第2類（例外）</span><br>⚠️「います」不是第1類，所以不是「いった」，而是變成「いた」。" },
+    { masu: "<ruby>起<rt>お</rt></ruby>きます", group: "2グループ（例外）", answer: "<ruby>起<rt>お</rt></ruby>きた", options: ["<ruby>起<rt>お</rt></ruby>きた", "<ruby>起<rt>お</rt></ruby>きった", "<ruby>起<rt>お</rt></ruby>きたた", "<ruby>起<rt>お</rt></ruby>いた"], ruleJa: "<span class='rule-highlight-ja'>2グループ（例外）</span><br>⚠️「起きます」は1グループじゃないので「起いた」じゃなく、「起きた」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第2類（例外）</span><br>⚠️「起きます」不是第1類，所以不是「起いた」，而是變成「起きた」。" },
+    { masu: "<ruby>借<rt>か</rt></ruby>ります", group: "2グループ（例外）", answer: "<ruby>借<rt>か</rt></ruby>りた", options: ["<ruby>借<rt>か</rt></ruby>りた", "<ruby>借<rt>か</rt></ruby>った", "<ruby>借<rt>か</rt></ruby>りった", "<ruby>借<rt>か</rt></ruby>らた"], ruleJa: "<span class='rule-highlight-ja'>2グループ（例外）</span><br>⚠️「借ります」は1グループじゃないので「借った」じゃなく、「借りた」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第2類（例外）</span><br>⚠️「借ります」不是第1類，所以不是「借った」，而是變成「借りた」。" },
+    { masu: "(<ruby>電<rt>でん</rt></ruby><ruby>車<rt>しゃ</rt></ruby>を)<ruby>降<rt>お</rt></ruby>ります", group: "2グループ（例外）", answer: "<ruby>降<rt>お</rt></ruby>りた", options: ["<ruby>降<rt>お</rt></ruby>りた", "<ruby>降<rt>お</rt></ruby>った", "<ruby>降<rt>お</rt></ruby>りった", "<ruby>降<rt>お</rt></ruby>らた"], ruleJa: "<span class='rule-highlight-ja'>2グループ（例外）</span><br>⚠️下車の「降ります(おります)」は1グループじゃないので「降った」じゃなく、「降りた」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第2類（例外）</span><br>⚠️下車の「降ります(おります)」不是第1類，所以不是「降った」，而是變成「降りた」。" },
+    { masu: "<ruby>浴<rt>あ</rt></ruby>びます", group: "2グループ（例外）", answer: "<ruby>浴<rt>あ</rt></ruby>びた", options: ["<ruby>浴<rt>あ</rt></ruby>びた", "<ruby>浴<rt>あ</rt></ruby>んだ", "<ruby>浴<rt>あ</rt></ruby>びった", "<ruby>浴<rt>あ</rt></ruby>ばた"], ruleJa: "<span class='rule-highlight-ja'>2グループ（例外）</span><br>⚠️「浴びます」は1グループじゃないので「浴んだ」じゃなく、「浴びた」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第2類（例外）</span><br>⚠️「浴びます」不是第1類，所以不是「浴んだ」，而是變成「浴びた」。" },
+
+    // 3グループ（します → した、来ます → 来た）
+    { masu: "します", group: "3グループ", answer: "した", options: ["した", "すた", "しった", "せだ"], ruleJa: "<span class='rule-highlight-ja'>3グループ：します → した</span><br>「します」は「した」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第3類：します → した</span><br>「します」變成「した」。" },
+    { masu: "<ruby>来<rt>き</rt></ruby>ます", group: "3グループ", answer: "<ruby>来<rt>き</rt></ruby>た", options: ["<ruby>来<rt>き</rt></ruby>た", "<ruby>来<rt>こ</rt></ruby>た", "<ruby>来<rt>き</rt></ruby>った", "<ruby>来<rt>く</rt></ruby>るた"], ruleJa: "<span class='rule-highlight-ja'>3グループ：来ます → 来た（きた）</span><br>「来ます」は「来た（きた）」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第3類：来ます → 来た（きた）</span><br>「来ます」變成「来た（きた）」。" },
+    { masu: "<ruby>持<rt>も</rt></ruby>って<ruby>来<rt>き</rt></ruby>ます", group: "3グループ", answer: "<ruby>持<rt>も</rt></ruby>って<ruby>来<rt>き</rt></ruby>た", options: ["<ruby>持<rt>も</rt></ruby>って<ruby>来<rt>き</rt></ruby>た", "<ruby>持<rt>も</rt></ruby>って<ruby>来<rt>こ</rt></ruby>た", "<ruby>持<rt>も</rt></ruby>って<ruby>来<rt>き</rt></ruby>った", "<ruby>持<rt>も</rt></ruby>って来た"], ruleJa: "<span class='rule-highlight-ja'>3グループ：来ます → 来た（きた）</span><br>末尾の「来ます」が「来た」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第3類：来ます → 来た（きた）</span><br>結尾的「来ます」變成「来た」。" },
+    { masu: "<ruby>勉<rt>べん</rt></ruby><ruby>強<rt>きょう</rt></ruby>します", group: "3グループ", answer: "<ruby>勉<rt>べん</rt></ruby><ruby>強<rt>きょう</rt></ruby>した", options: ["<ruby>勉<rt>べん</rt></ruby><ruby>強<rt>きょう</rt></ruby>した", "<ruby>勉<rt>べん</rt></ruby><ruby>強<rt>きょう</rt></ruby>すた", "<ruby>勉<rt>べん</rt></ruby><ruby>強<rt>きょう</rt></ruby>しった", "<ruby>勉<rt>べん</rt></ruby><ruby>強<rt>きょう</rt></ruby>せた"], ruleJa: "<span class='rule-highlight-ja'>3グループ：〜します → 〜した</span><br>「勉強します」は「勉強した」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第3類：〜します → 〜した</span><br>「勉強します」變成「勉強した」。" },
+    { masu: "<ruby>研<rt>けん</rt></ruby><ruby>究<rt>きゅう</rt></ruby>します", group: "3グループ", answer: "<ruby>研<rt>けん</rt></ruby><ruby>究<rt>きゅう</rt></ruby>した", options: ["<ruby>研<rt>けん</rt></ruby><ruby>究<rt>きゅう</rt></ruby>した", "<ruby>研<rt>けん</rt></ruby><ruby>究<rt>きゅう</rt></ruby>すた", "<ruby>研<rt>けん</rt></ruby><ruby>究<rt>きゅう</rt></ruby>しった", "<ruby>研<rt>けん</rt></ruby><ruby>究<rt>きゅう</rt></ruby>せた"], ruleJa: "<span class='rule-highlight-ja'>3グループ：〜します → 〜した</span><br>「研究します」は「研究した」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第3類：〜します → 〜した</span><br>「研究します」變成「研究した」。" },
+    { masu: "<ruby>見<rt>けん</rt></ruby><ruby>学<rt>がく</rt></ruby>します", group: "3グループ", answer: "<ruby>見<rt>けん</rt></ruby><ruby>学<rt>がく</rt></ruby>した", options: ["<ruby>見<rt>けん</rt></ruby><ruby>学<rt>がく</rt></ruby>した", "<ruby>見<rt>けん</rt></ruby><ruby>学<rt>がく</rt></ruby>すた", "<ruby>見<rt>けん</rt></ruby><ruby>学<rt>がく</rt></ruby>しった", "<ruby>見<rt>けん</rt></ruby><ruby>学<rt>がく</rt></ruby>せた"], ruleJa: "<span class='rule-highlight-ja'>3グループ：〜します → 〜した</span><br>「見学します」は「見学した」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第3類：〜します → 〜した</span><br>「見学します」變成「見学した」。" },
+    { masu: "<ruby>心<rt>しん</rt></ruby><ruby>配<rt>ぱい</rt></ruby>します", group: "3グループ", answer: "<ruby>心<rt>しん</rt></ruby><ruby>配<rt>ぱい</rt></ruby>した", options: ["<ruby>心<rt>しん</rt></ruby><ruby>配<rt>ぱい</rt></ruby>した", "<ruby>心<rt>しん</rt></ruby><ruby>配<rt>ぱい</rt></ruby>すた", "<ruby>心<rt>しん</rt></ruby><ruby>配<rt>ぱい</rt></ruby>しった", "<ruby>心<rt>しん</rt></ruby><ruby>配<rt>ぱい</rt></ruby>せた"], ruleJa: "<span class='rule-highlight-ja'>3グループ：〜します → 〜した</span><br>「心配します」は「心配した」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第3類：〜します → 〜した</span><br>「心配します」變成「心配した」。" },
+    { masu: "<ruby>残<rt>ざん</rt></ruby><ruby>業<rt>ぎょう</rt></ruby>します", group: "3グループ", answer: "<ruby>残<rt>ざん</rt></ruby><ruby>業<rt>ぎょう</rt></ruby>した", options: ["<ruby>残<rt>ざん</rt></ruby><ruby>業<rt>ぎょう</rt></ruby>した", "<ruby>残<rt>ざん</rt></ruby><ruby>業<rt>ぎょう</rt></ruby>すた", "<ruby>残<rt>ざん</rt></ruby><ruby>業<rt>ぎょう</rt></ruby>しった", "<ruby>残<rt>ざん</rt></ruby><ruby>業<rt>ぎょう</rt></ruby>せた"], ruleJa: "<span class='rule-highlight-ja'>3グループ：〜します → 〜した</span><br>「残業します」は「残業した」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第3類：〜します → 〜した</span><br>「残業します」變成「残業した」。" },
+    { masu: "<ruby>出<rt>しゅっ</rt></ruby><ruby>張<rt>ちょう</rt></ruby>します", group: "3グループ", answer: "<ruby>出<rt>しゅっ</rt></ruby><ruby>張<rt>ちょう</rt></ruby>した", options: ["<ruby>出<rt>しゅっ</rt></ruby><ruby>張<rt>ちょう</rt></ruby>した", "<ruby>出<rt>しゅっ</rt></ruby><ruby>張<rt>ちょう</rt></ruby>すた", "<ruby>出<rt>しゅっ</rt></ruby><ruby>張<rt>ちょう</rt></ruby>しった", "<ruby>出<rt>しゅっ</rt></ruby><ruby>張<rt>ちょう</rt></ruby>せた"], ruleJa: "<span class='rule-highlight-ja'>3グループ：〜します → 〜した</span><br>「出張します」は「出張した」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第3類：〜します → 〜した</span><br>「出張します」變成「出張した」。" },
+    { masu: "<ruby>結<rt>けっ</rt></ruby><ruby>婚<rt>こん</rt></ruby>します", group: "3グループ", answer: "<ruby>結<rt>けっ</rt></ruby><ruby>婚<rt>こん</rt></ruby>した", options: ["<ruby>結<rt>けっ</rt></ruby><ruby>婚<rt>こん</rt></ruby>した", "<ruby>結<rt>けっ</rt></ruby><ruby>婚<rt>こん</rt></ruby>すた", "<ruby>結<rt>けっ</rt></ruby><ruby>婚<rt>こん</rt></ruby>しった", "<ruby>結<rt>けっ</rt></ruby><ruby>婚<rt>こん</rt></ruby>せた"], ruleJa: "<span class='rule-highlight-ja'>3グループ：〜します → 〜した</span><br>「結婚します」は「結婚した」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第3類：〜します → 〜した</span><br>「結婚します」變成「結婚した」。" },
+    { masu: "<ruby>買<rt>か</rt></ruby>い<ruby>物<rt>もの</rt></ruby>します", group: "3グループ", answer: "<ruby>買<rt>か</rt></ruby>い<ruby>物<rt>もの</rt></ruby>した", options: ["<ruby>買<rt>か</rt></ruby>い<ruby>物<rt>もの</rt></ruby>した", "<ruby>買<rt>か</rt></ruby>い<ruby>物<rt>もの</rt></ruby>すた", "<ruby>買<rt>か</rt></ruby>い<ruby>物<rt>もの</rt></ruby>しった", "<ruby>買<rt>か</rt></ruby>い<ruby>物<rt>もの</rt></ruby>せた"], ruleJa: "<span class='rule-highlight-ja'>3グループ：〜します → 〜した</span><br>「買い物します」は「買い物した」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第3類：〜します → 〜した</span><br>「買い物します」變成「買い物した」。" },
+    { masu: "<ruby>食<rt>しょく</rt></ruby><ruby>事<rt>じ</rt></ruby>します", group: "3グループ", answer: "<ruby>食<rt>しょく</rt></ruby><ruby>事<rt>じ</rt></ruby>した", options: ["<ruby>食<rt>しょく</rt></ruby><ruby>事<rt>じ</rt></ruby>した", "<ruby>食<rt>しょく</rt></ruby><ruby>事<rt>じ</rt></ruby>すた", "<ruby>食<rt>しょく</rt></ruby><ruby>事<rt>じ</rt></ruby>しった", "<ruby>食<rt>しょく</rt></ruby><ruby>事<rt>じ</rt></ruby>せた"], ruleJa: "<span class='rule-highlight-ja'>3グループ：〜します → 〜した</span><br>「食事します」は「食事した」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第3類：〜します → 〜した</span><br>「食事します」變成「食事した」。" },
+    { masu: "<ruby>散<rt>さん</rt></ruby><ruby>歩<rt>ぽ</rt></ruby>します", group: "3グループ", answer: "<ruby>散<rt>さん</rt></ruby><ruby>歩<rt>ぽ</rt></ruby>した", options: ["<ruby>散<rt>さん</rt></ruby><ruby>歩<rt>ぽ</rt></ruby>した", "<ruby>散<rt>さん</rt></ruby><ruby>歩<rt>ぽ</rt></ruby>すた", "<ruby>散<rt>さん</rt></ruby><ruby>歩<rt>ぽ</rt></ruby>しった", "<ruby>散<rt>さん</rt></ruby><ruby>歩<rt>ぽ</rt></ruby>せた"], ruleJa: "<span class='rule-highlight-ja'>3グループ：〜します → 〜した</span><br>「散歩します」は「散歩した」に変わります。", ruleZh: "<span class='rule-highlight-zh'>第3類：〜します → 〜した</span><br>「散歩します」變成「散歩した」。" }
+  ];
+
+  const QUESTION_COUNT = 20;
+  let quizVerbs = [];
+  let currentQuestion = 0;
+  let correctAnswers = 0;
+  let usedVerbIndexes = [];
+  let wrongQuestions = [];
+  let isBGMEnabled = true;
+
+  const correctAudio = new Audio('correct.mp3');
+  const incorrectAudio = new Audio('incorrect.mp3');
+  const resultAppearAudio = new Audio('result_appear.mp3');
+  const resultSuccessAudio = new Audio('result_success.mp3');
+  const resultFailAudio = new Audio('result_fail.mp3');
+  const bgmAudio = new Audio('bgm.mp3');
+  bgmAudio.loop = true;
+  bgmAudio.volume = 0.2;
+
+  function setBGM(enabled) {
+    isBGMEnabled = enabled;
+    const onBtn = document.getElementById('bgm-on-btn');
+    const offBtn = document.getElementById('bgm-off-btn');
+
+    if (enabled) {
+      onBtn.classList.add('active');
+      offBtn.classList.remove('active');
+      if (document.getElementById('quiz-screen').style.display === 'block') {
+        bgmAudio.play().catch(e => console.log("BGM再生エラー:", e));
+      }
+    } else {
+      offBtn.classList.add('active');
+      onBtn.classList.remove('active');
+      bgmAudio.pause();
+    }
+  }
+
+  function playSound(type) {
+    let targetAudio = null;
+    if (type === 'correct') targetAudio = correctAudio;
+    else if (type === 'incorrect') targetAudio = incorrectAudio;
+    else if (type === 'appear') targetAudio = resultAppearAudio;
+    else if (type === 'success') targetAudio = resultSuccessAudio;
+    else if (type === 'fail') targetAudio = resultFailAudio;
+
+    if (targetAudio) {
+      targetAudio.currentTime = 0;
+      targetAudio.play().catch(e => console.log("音声再生エラー:", e));
+    }
+  }
+
+  function shuffleArray(array) {
+    const arr = [...array];
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  function selectQuestions() {
+    const allIndexes = originalVerbs.map((_, idx) => idx);
+    let unusedIndexes = allIndexes.filter(idx => !usedVerbIndexes.includes(idx));
+
+    if (unusedIndexes.length < QUESTION_COUNT) {
+      usedVerbIndexes = [];
+      unusedIndexes = [...allIndexes];
+    }
+
+    const shuffledUnused = shuffleArray(unusedIndexes);
+    const selectedIndexes = shuffledUnused.slice(0, QUESTION_COUNT);
+    usedVerbIndexes.push(...selectedIndexes);
+
+    return selectedIndexes.map(idx => originalVerbs[idx]);
+  }
+
+  function startNewGame() {
+    wrongQuestions = [];
+    quizVerbs = selectQuestions();
+
+    currentQuestion = 0;
+    correctAnswers = 0;
+
+    document.getElementById('start-screen').style.display = 'none';
+    document.getElementById('result-screen').style.display = 'none';
+    document.getElementById('quiz-screen').style.display = 'block';
+
+    if (isBGMEnabled) {
+      bgmAudio.currentTime = 0;
+      bgmAudio.play().catch(e => console.log("BGM再生エラー:", e));
+    }
+
+    loadQuestion();
+  }
+
+  function loadQuestion() {
+    const q = quizVerbs[currentQuestion];
+
+    const remaining = QUESTION_COUNT - currentQuestion;
+    document.getElementById('remaining-text').textContent = `残り ${remaining} 問`;
+    document.getElementById('progress').textContent = `${currentQuestion + 1} / ${QUESTION_COUNT}`;
+
+    const progressPercent = ((currentQuestion + 1) / QUESTION_COUNT) * 100;
+    document.getElementById('progress-bar-fill').style.width = `${progressPercent}%`;
+
+    document.getElementById('verb-masu').innerHTML = q.masu;
+
+    const optionsContainer = document.getElementById('options');
+    optionsContainer.innerHTML = '';
+
+    const shuffledOptions = shuffleArray(q.options);
+    const orders = shuffleArray([0, 1, 2, 3]);
+
+    shuffledOptions.forEach((opt, index) => {
+      const btn = document.createElement('button');
+      btn.className = 'option-btn';
+      btn.innerHTML = opt;
+      btn.style.order = orders[index];
+
+      btn.onclick = () => checkAnswer(btn, opt, q);
+      optionsContainer.appendChild(btn);
+    });
+
+    document.getElementById('explanation').style.display = 'none';
+    document.getElementById('next-btn').style.display = 'none';
+  }
+
+  function checkAnswer(selectedBtn, selectedOpt, q) {
+    const buttons = document.querySelectorAll('.option-btn');
+    buttons.forEach(btn => btn.disabled = true);
+
+    if (selectedOpt === q.answer) {
+      selectedBtn.classList.add('correct');
+      correctAnswers++;
+      playSound('correct');
+    } else {
+      selectedBtn.classList.add('incorrect');
+      buttons.forEach(btn => {
+        if (btn.innerHTML === q.answer) btn.classList.add('correct');
+      });
+      playSound('incorrect');
+
+      if (!wrongQuestions.some(item => item.masu === q.masu)) {
+        wrongQuestions.push(q);
+      }
+    }
+
+    document.getElementById('verb-group').innerHTML = q.group;
+    document.getElementById('rule-ja').innerHTML = `<strong>解説 (JP):</strong> ${q.ruleJa}`;
+    document.getElementById('rule-zh').innerHTML = `<strong>解析 (TW):</strong> ${q.ruleZh}`;
+    document.getElementById('explanation').style.display = 'block';
+
+    const nextBtn = document.getElementById('next-btn');
+    if (currentQuestion === QUESTION_COUNT - 1) {
+      nextBtn.innerHTML = '結果を見る / <span lang="zh-TW">查看結果</span>';
+    } else {
+      nextBtn.innerHTML = '次の問題へ / <span lang="zh-TW">下一題</span>';
+    }
+    nextBtn.style.display = 'block';
+  }
+
+  function nextQuestion() {
+    currentQuestion++;
+    if (currentQuestion >= QUESTION_COUNT) {
+      showResults();
+    } else {
+      loadQuestion();
+    }
+  }
+
+  function showResults() {
+    bgmAudio.pause();
+    bgmAudio.currentTime = 0;
+    playSound('appear');
+
+    document.getElementById('quiz-screen').style.display = 'none';
+    document.getElementById('result-screen').style.display = 'block';
+
+    const score = Math.round((correctAnswers / QUESTION_COUNT) * 100);
+
+    document.getElementById('final-score-num').textContent = score;
+    document.getElementById('correct-count-text').innerHTML = `${QUESTION_COUNT}問中 ${correctAnswers}問正解 (${QUESTION_COUNT}<span lang="zh-TW">題中答對</span> ${correctAnswers}<span lang="zh-TW">題</span>)`;
+
+    const reviewBtn = document.getElementById('review-open-btn');
+    reviewBtn.style.display = wrongQuestions.length > 0 ? 'flex' : 'none';
+
+    let msgJa = "お疲れ様でした！";
+    let msgZh = "辛苦了！";
+    const isSuccess = score >= 60;
+
+    if (score === 100) {
+      msgJa = "おめでとうございます！完璧です！🎉";
+      msgZh = "恭喜你！完全正確！🎉";
+    } else if (score >= 80) {
+      msgJa = "おめでとうございます！大変よくできました！";
+      msgZh = "恭喜你！做得非常棒！";
+    } else if (score >= 60) {
+      msgJa = "おめでとうございます！合格です！";
+      msgZh = "恭喜你！及格了！";
+    } else {
+      msgJa = "残念でした…もう一度復習してみましょう！";
+      msgZh = "真可惜…再複習一下繼續加油吧！";
+    }
+
+    document.getElementById('msg-ja').textContent = msgJa;
+    document.getElementById('msg-zh').textContent = msgZh;
+
+    setTimeout(() => {
+      playSound(isSuccess ? 'success' : 'fail');
+    }, 400);
+  }
+
+  function openReviewModal() {
+    const listEl = document.getElementById('review-list');
+    listEl.innerHTML = '';
+
+    wrongQuestions.forEach(q => {
+      const div = document.createElement('div');
+      div.className = 'review-item';
+      div.innerHTML = `
+        <div class="review-item-word">${q.masu}</div>
+        <div class="review-item-answer">正解（た形）: <strong>${q.answer}</strong></div>
+        <div class="review-item-rule-ja"><strong>解説:</strong> ${q.ruleJa || ''}</div>
+        <div class="review-item-rule-zh" lang="zh-TW"><strong>解析:</strong> ${q.ruleZh || ''}</div>
+      `;
+      listEl.appendChild(div);
+    });
+    document.getElementById('review-modal').style.display = 'flex';
+  }
+
+  function closeReviewModal() {
+    document.getElementById('review-modal').style.display = 'none';
+  }
+
+  document.getElementById('copyright-year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
